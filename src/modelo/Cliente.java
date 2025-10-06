@@ -1,4 +1,4 @@
-package model;
+package modelo;
 
 import java.io.Serializable;
 
@@ -38,5 +38,10 @@ public class Cliente implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+     @Override
+    public String toString() {
+        return id + "," + nombre + "," + email;
     }
 }

@@ -1,5 +1,13 @@
 package app;
 
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.io.PrintWriter;
+import java.util.Arrays;
+import java.util.List;
+
 import modelo.Cliente;
 import modelo.Pedido;
 
@@ -21,6 +29,30 @@ public class Main {
             new Pedido(5, 3, "Auriculares", 3)
         );
 
+        //Guardar los objetos en datos.dat
+
+         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("datos.dat"))) {
+            oos.writeObject(clientes);
+            oos.writeObject(pedidos);
+            System.out.println(" Datos guardados correctamente en datos.dat");
+        } catch (IOException e) {
+            System.err.println(" Error al guardar los datos: " + e.getMessage());
+        }
+
+        //Exportar los objetos a un archivo CSV
+        exportarCSV("clientes.csv", clientes);
+        exportarCSV("pedidos.csv", pedidos);
+    }
+
+    private static void exportarCSV(String nombreArchivo, List<?> lista) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(nombreArchivo))) {
+            for (Object obj : lista) {
+                pw.println(obj.toString());
+            }
+            System.out.println("Archivo " + nombreArchivo + " creado correctamente.");
+        } catch (IOException e) {
+            System.err.println("Error al crear el archivo CSV: " + e.getMessage());
+        }
     }
     
 }
